@@ -3,13 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dr. Bindeshwar Pathak Research Foundation | Research</title>
-  <meta name="description" content="DBPRF's applied, interdisciplinary research spans sanitation, water, public health, gender and social development — grounded in the experiences of communities, workers, institutions and service providers.">
+  <title>Dr. Bindeshwar Pathak Research Foundation | Research and Resources</title>
+  <meta name="description" content="DBPRF's six research themes, cross-cutting priorities, published outputs and evidence base spanning sanitation, water, public health, gender and social development.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .output-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; margin-bottom: 1.75rem; transition: var(--transition); }
+    .output-card:last-child { margin-bottom: 0; }
+    .output-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .output-card__date { font-size: 0.78rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.9rem; }
+    .output-card__tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .output-card__title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--navy); margin-bottom: 0.85rem; line-height: 1.35; }
+    .output-card__desc { font-size: 0.95rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.1rem; }
+    .output-card__meta { font-size: 0.9rem; color: var(--text-mid); margin: 0; }
+    .output-card__meta a { color: var(--gold-dark); font-weight: 700; }
+
+    .accordion { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 1.25rem; }
+    .accordion__header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--navy);
+      color: var(--white);
+      padding: 1.25rem 1.5rem;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .accordion__header:hover { background: var(--navy-mid); }
+    .accordion__arrow {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      border-right: 2.5px solid var(--gold);
+      border-bottom: 2.5px solid var(--gold);
+      transform: rotate(45deg);
+      transition: transform 0.3s ease;
+    }
+    .accordion__item.is-open .accordion__arrow { transform: rotate(-135deg); }
+    .accordion__panel {
+      max-height: 0;
+      overflow: hidden;
+      background: var(--white);
+      transition: max-height 0.35s ease;
+    }
+    .accordion__item.is-open .accordion__panel { border-top: 1px solid var(--border); }
+    .accordion__body { padding: 1.75rem 1.5rem; }
+    .accordion__updated { display: block; font-size: 0.82rem; font-style: italic; color: var(--text-light); margin-bottom: 1.5rem; }
+    .accordion__subheading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 1.75rem 0 0.75rem;
+    }
+    .accordion__subheading:first-of-type { margin-top: 0; }
+    .accordion__citation { margin: 0 0 1.1rem; font-size: 0.95rem; color: var(--text-mid); line-height: 1.7; }
+    .accordion__citation a { color: var(--gold-dark); word-break: break-word; }
+    .accordion__citation a:hover { text-decoration: underline; }
+  </style>
 </head>
 <body>
 
@@ -35,7 +97,6 @@
         <li><a href="about.html">About</a></li>
         <li><a href="research.html" class="active">Research</a></li>
         <li><a href="publications.html">Publications</a></li>
-        <li><a href="resources.html">Resources</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -50,14 +111,15 @@
       <div class="breadcrumb">
         <a href="../index.html">Home</a>
         <span class="breadcrumb-sep">/</span>
-        <span>Research</span>
+        <span>Research and Resources</span>
       </div>
-      <h1>Our Research</h1>
-      <p>Applied, interdisciplinary research across sanitation, water, public health, gender and social development.</p>
+      <p style="color:var(--gold-light); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.75rem;">Research and Resources</p>
+      <h1>Evidence from the Field</h1>
+      <p>Six research themes addressing the implementation gaps that determine whether sanitation actually works &mdash; for everyone, every day.</p>
     </div>
   </div>
 
-  <!-- FROM ACCESS TO SAFELY MANAGED SANITATION -->
+  <!-- PART 1: FROM ACCESS TO SAFELY MANAGED SANITATION -->
   <section class="section">
     <div class="container">
       <div class="section-header">
@@ -113,200 +175,342 @@
     </div>
   </section>
 
-  <!-- INTRODUCTION -->
-  <section class="section">
-    <div class="container">
-      <div style="max-width:800px; margin:0 auto; text-align:center;">
-        <p style="font-size:1.1rem; color:var(--text-mid);">The Dr. Bindeshwar Pathak Research Foundation undertakes applied, interdisciplinary research across sanitation, water, public health, gender and social development. Our research is grounded in the experiences of communities, sanitation workers, public institutions and service providers. We combine technical evidence with social, behavioural, economic and policy research to develop solutions that can work at scale.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- RESEARCH THEMES -->
+  <!-- PART 2: SIX RESEARCH THEMES -->
   <section class="section section--cream">
     <div class="container">
       <div class="section-header">
         <h2>Research Themes</h2>
         <div class="gold-line"></div>
       </div>
-
-      <!-- THEME 1 -->
-      <div class="research-theme">
-        <div class="research-theme__icon">🚽</div>
-        <div>
+      <div class="theme-grid">
+        <div class="theme-card">
+          <div class="theme-card__icon">🚽</div>
           <h3>Non-Sewered Sanitation and Decentralised Treatment</h3>
-          <p style="color:var(--gold-dark); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Theme 1 &mdash; Flagship Research Programme</p>
-          <p>This is DBPRF's flagship research programme. We study sanitation systems that safely contain, treat and manage human waste without depending on conventional sewer networks.</p>
-          <p>Our research examines the complete sanitation service chain &mdash; from containment and treatment to maintenance, residual management, reuse and safe disposal.</p>
-          <div class="research-theme__topics">
-            <span class="research-theme__topic">Non-sewered and prefabricated sanitation systems</span>
-            <span class="research-theme__topic">Decentralised wastewater treatment</span>
-            <span class="research-theme__topic">On-site sanitation</span>
-            <span class="research-theme__topic">Faecal sludge treatment and management</span>
-            <span class="research-theme__topic">Compact treatment technologies</span>
-            <span class="research-theme__topic">Public and community toilet treatment systems</span>
-            <span class="research-theme__topic">Digital monitoring and automated operation</span>
-            <span class="research-theme__topic">Technology field validation</span>
-            <span class="research-theme__topic">Performance under Indian and Global South conditions</span>
-          </div>
+          <p>Flagship research on sanitation systems that safely contain, treat and manage human waste without conventional sewer networks.</p>
+          <a href="theme-nonsewered.html" class="theme-card__link">Know more &rarr;</a>
         </div>
-      </div>
-
-      <!-- THEME 2 -->
-      <div class="research-theme">
-        <div class="research-theme__icon">♻️</div>
-        <div>
+        <div class="theme-card">
+          <div class="theme-card__icon">♻️</div>
           <h3>Circular Sanitation, Water Reuse and Resource Recovery</h3>
-          <p style="color:var(--gold-dark); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Theme 2</p>
-          <p>We investigate how sanitation systems can reduce freshwater consumption and recover useful resources from waste.</p>
-          <p>This research connects sanitation with water security, climate resilience, energy efficiency and the circular economy.</p>
-          <div class="research-theme__topics">
-            <span class="research-theme__topic">Treated-water reuse</span>
-            <span class="research-theme__topic">Greywater and blackwater separation</span>
-            <span class="research-theme__topic">Source separation</span>
-            <span class="research-theme__topic">Urine diversion</span>
-            <span class="research-theme__topic">Nutrient recovery</span>
-            <span class="research-theme__topic">Biogas and energy generation</span>
-            <span class="research-theme__topic">Biochar and thermal treatment</span>
-            <span class="research-theme__topic">Water-efficient public toilets</span>
-            <span class="research-theme__topic">Reduction of groundwater and tanker-water dependence</span>
-            <span class="research-theme__topic">Circular sanitation business models</span>
-          </div>
+          <p>Investigating how sanitation systems can reduce freshwater consumption and recover useful resources from waste.</p>
+          <a href="theme-circular.html" class="theme-card__link">Know more &rarr;</a>
         </div>
-      </div>
-
-      <!-- THEME 3 -->
-      <div class="research-theme">
-        <div class="research-theme__icon">🏛️</div>
-        <div>
+        <div class="theme-card">
+          <div class="theme-card__icon">🏛️</div>
           <h3>Public and Community Sanitation Systems</h3>
-          <p style="color:var(--gold-dark); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Theme 3</p>
-          <p>Sulabh's experience in managing public and community sanitation provides DBPRF with a distinctive foundation for research in this area.</p>
-          <p>Our aim is to understand how shared sanitation facilities can remain clean, safe, affordable, inclusive and functional throughout their lifecycle.</p>
-          <div class="research-theme__topics">
-            <span class="research-theme__topic">Public and community toilets</span>
-            <span class="research-theme__topic">Institutional and school sanitation</span>
-            <span class="research-theme__topic">Sanitation in markets, transport hubs and other high-footfall areas</span>
-            <span class="research-theme__topic">Gender-responsive toilet design</span>
-            <span class="research-theme__topic">Accessibility and universal design</span>
-            <span class="research-theme__topic">Safety, privacy and dignity</span>
-            <span class="research-theme__topic">Land and space constraints</span>
-            <span class="research-theme__topic">Service quality</span>
-            <span class="research-theme__topic">Management and revenue models</span>
-            <span class="research-theme__topic">Long-term operational sustainability</span>
-          </div>
+          <p>Research on public and community toilets, institutional sanitation, gender-responsive design and long-term operational sustainability.</p>
+          <a href="theme-public.html" class="theme-card__link">Know more &rarr;</a>
         </div>
-      </div>
-
-      <!-- THEME 4 -->
-      <div class="research-theme">
-        <div class="research-theme__icon">🌸</div>
-        <div>
+        <div class="theme-card">
+          <div class="theme-card__icon">🌸</div>
           <h3>Gender, Menstrual Health and Social Inclusion</h3>
-          <p style="color:var(--gold-dark); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Theme 4</p>
-          <p>Sanitation is not only an infrastructure issue. It is closely connected with gender equality, health, education, dignity, social norms and access to public spaces. DBPRF conducts research on the social and gender dimensions of sanitation and water, with menstrual health and hygiene as a major area of focus.</p>
-          <div class="research-theme__topics">
-            <span class="research-theme__topic">Menstrual health and hygiene</span>
-            <span class="research-theme__topic">Knowledge, attitudes and practices related to menstruation</span>
-            <span class="research-theme__topic">Access to menstrual products</span>
-            <span class="research-theme__topic">Menstrual waste collection and disposal</span>
-            <span class="research-theme__topic">School and workplace menstrual-health systems</span>
-            <span class="research-theme__topic">Gender-responsive WASH facilities</span>
-            <span class="research-theme__topic">Women's safety, privacy and mobility</span>
-            <span class="research-theme__topic">Social norms, stigma and taboos</span>
-            <span class="research-theme__topic">Sanitation access among vulnerable and marginalised communities</span>
-            <span class="research-theme__topic">Disability inclusion</span>
-            <span class="research-theme__topic">The relationship between sanitation, education, health and livelihoods</span>
-            <span class="research-theme__topic">Community-led behaviour and social change</span>
-          </div>
+          <p>Research on gender equality, menstrual health and hygiene, social norms, and sanitation access among vulnerable communities.</p>
+          <a href="theme-gender.html" class="theme-card__link">Know more &rarr;</a>
         </div>
-      </div>
-
-      <!-- THEME 5 -->
-      <div class="research-theme">
-        <div class="research-theme__icon">⚙️</div>
-        <div>
+        <div class="theme-card">
+          <div class="theme-card__icon">⚙️</div>
           <h3>Operations, Affordability and Human Experience</h3>
-          <p style="color:var(--gold-dark); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Theme 5</p>
-          <p>Infrastructure succeeds only when it can be operated, maintained, financed and accepted by its users. We study the human, institutional and economic factors that determine whether sanitation services remain functional.</p>
-          <div class="research-theme__topics">
-            <span class="research-theme__topic">Operations and maintenance</span>
-            <span class="research-theme__topic">Lifecycle and whole-system costs</span>
-            <span class="research-theme__topic">Operator skills and training</span>
-            <span class="research-theme__topic">Spare parts and consumables</span>
-            <span class="research-theme__topic">Occupational health and safety</span>
-            <span class="research-theme__topic">Sanitation-worker knowledge and experience</span>
-            <span class="research-theme__topic">User behaviour and acceptance</span>
-            <span class="research-theme__topic">Willingness and ability to pay</span>
-            <span class="research-theme__topic">Service quality and user satisfaction</span>
-            <span class="research-theme__topic">Behaviour change</span>
-            <span class="research-theme__topic">Institutional accountability</span>
-            <span class="research-theme__topic">Sustainable management models</span>
-          </div>
+          <p>Studying the human, institutional and economic factors that determine whether sanitation services remain functional.</p>
+          <a href="theme-operations.html" class="theme-card__link">Know more &rarr;</a>
         </div>
-      </div>
-
-      <!-- THEME 6 -->
-      <div class="research-theme">
-        <div class="research-theme__icon">📋</div>
-        <div>
+        <div class="theme-card">
+          <div class="theme-card__icon">📋</div>
           <h3>Policy, Standards and Market Transformation</h3>
-          <p style="color:var(--gold-dark); font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.75rem;">Theme 6</p>
-          <p>DBPRF generates evidence to support the movement of ideas and technologies from research to adoption.</p>
-          <div class="research-theme__topics">
-            <span class="research-theme__topic">Technology-testing frameworks</span>
-            <span class="research-theme__topic">Standards and certification readiness</span>
-            <span class="research-theme__topic">Regulatory pathways</span>
-            <span class="research-theme__topic">Municipal and government procurement</span>
-            <span class="research-theme__topic">Technology-readiness assessment</span>
-            <span class="research-theme__topic">Indian manufacturing and localisation</span>
-            <span class="research-theme__topic">Commercialisation</span>
-            <span class="research-theme__topic">Financing and investment</span>
-            <span class="research-theme__topic">Public-private partnerships</span>
-            <span class="research-theme__topic">Policy analysis</span>
-            <span class="research-theme__topic">Institutional capacity</span>
-            <span class="research-theme__topic">South-South technology cooperation</span>
-          </div>
+          <p>Generating evidence to support the movement of ideas and technologies from research to adoption.</p>
+          <a href="theme-policy.html" class="theme-card__link">Know more &rarr;</a>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- CROSS-CUTTING PRIORITIES -->
+  <!-- PART 3: CROSS-CUTTING PRIORITIES -->
   <section class="section">
     <div class="container">
-      <div class="section-header">
+      <div style="max-width:900px; margin:0 auto;">
+        <a href="../images/SDG%206.png" target="_blank" rel="noopener noreferrer">
+          <img src="../images/SDG%206.png" alt="DBPRF research themes and their contributions to SDG 3 and SDG 13" style="display:block; width:100%; border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow);">
+        </a>
+      </div>
+      <div class="section-header" style="margin-top:3rem;">
         <h2>Cross-Cutting Priorities</h2>
         <div class="gold-line"></div>
+        <p>Five priorities run through every area of DBPRF's research &mdash; connecting the six themes and shaping how we design, conduct and apply our work.</p>
+      </div>
+      <div style="max-width:900px; margin:0 auto 3rem;">
+        <a href="../images/cross-cutting.png" target="_blank" rel="noopener noreferrer">
+          <img src="../images/cross-cutting.png" alt="Cross-cutting priorities connecting DBPRF's six research themes" style="display:block; width:100%; border-radius:var(--radius); border:1px solid var(--border); box-shadow:var(--shadow);">
+        </a>
+        <span style="display:block; margin-top:0.75rem; font-size:0.85rem; font-style:italic; color:var(--gold-dark); text-align:center;">Cross-cutting priorities connecting DBPRF's six research themes</span>
       </div>
       <div class="theme-grid">
         <div class="theme-card">
           <div class="theme-card__icon">🌍</div>
           <h3>Climate Resilience</h3>
-          <p>We examine how sanitation and water systems respond to water scarcity, flooding, extreme heat, power interruptions and other climate risks.</p>
+          <p>How sanitation and water systems respond to water scarcity, flooding, extreme heat, power interruptions and other climate risks.</p>
         </div>
         <div class="theme-card">
           <div class="theme-card__icon">⚖️</div>
           <h3>Equity and Dignity</h3>
-          <p>We place women, children, persons with disabilities, sanitation workers and underserved communities at the centre of research and programme design.</p>
+          <p>Placing women, children, persons with disabilities, sanitation workers and underserved communities at the centre of research and programme design.</p>
         </div>
         <div class="theme-card">
           <div class="theme-card__icon">💻</div>
           <h3>Digital Evidence and Innovation</h3>
-          <p>We explore sensors, remote monitoring, data platforms, artificial intelligence and other digital tools that can improve performance, transparency and decision-making.</p>
+          <p>Sensors, remote monitoring, data platforms, artificial intelligence and other digital tools that improve performance, transparency and decision-making.</p>
         </div>
         <div class="theme-card">
           <div class="theme-card__icon">🏥</div>
           <h3>Public Health</h3>
-          <p>We examine the relationship between sanitation, water, hygiene, disease prevention, nutrition and community wellbeing.</p>
+          <p>The relationship between sanitation, water, hygiene, disease prevention, nutrition and community wellbeing.</p>
         </div>
         <div class="theme-card">
           <div class="theme-card__icon">🌐</div>
           <h3>Global South Cooperation</h3>
-          <p>We promote research partnerships, practitioner exchanges, technology adaptation and shared learning between institutions in Asia, Africa and other regions of the Global South.</p>
+          <p>Research partnerships, practitioner exchanges, technology adaptation and shared learning between institutions in Asia, Africa and other regions of the Global South.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- PART 4: RESEARCH OUTPUTS -->
+  <section class="section section--cream">
+    <div class="container" style="max-width:860px; margin:0 auto;">
+      <div class="section-header">
+        <h2>Research Outputs</h2>
+        <div class="gold-line"></div>
+        <p>DBPRF's published research and field studies. Each output is tagged with the research theme it corresponds to.</p>
+      </div>
+
+      <div class="output-card">
+        <div class="output-card__date">May 2026</div>
+        <div class="output-card__tags">
+          <span class="tag">Field Research</span>
+          <span class="tag">Gender and Social Inclusion</span>
+          <span class="tag">Public Health</span>
+          <span class="tag">WASH</span>
+          <span class="tag">Climate Resilience</span>
+          <span class="tag">Equity and Dignity</span>
+        </div>
+        <h3 class="output-card__title">Voices from the Villages: A Needs Assessment of Holistic Village Development in Bihar</h3>
+        <p class="output-card__desc">A comprehensive needs assessment conducted across seven villages in Darbhanga and Madhubani districts of Bihar, examining WASH, childhood malnutrition, adolescent anaemia, diet diversity and farm and non-farm livelihoods. The study engaged 350+ community participants using qualitative methods including focus group discussions and in-depth interviews.</p>
+        <p class="output-card__meta">For more information contact Research Lead Dr. Bobby Luthra Sinha: <a href="mailto:bobby@dbprf.in">bobby@dbprf.in</a></p>
+      </div>
+
+      <div class="output-card">
+        <div class="output-card__date">Ongoing</div>
+        <div class="output-card__tags">
+          <span class="tag">Gender and Social Inclusion</span>
+          <span class="tag">Public Health</span>
+          <span class="tag">MHM</span>
+        </div>
+        <h3 class="output-card__title">National Research on Menstrual Hygiene Management</h3>
+        <p class="output-card__desc">A national research initiative on Menstrual Hygiene Management led by Sulabh International. Visit the dedicated research portal for findings, resources and publications.</p>
+        <p class="output-card__meta"><a href="https://www.sulabhmhm.com" target="_blank" rel="noopener noreferrer">Visit research portal &rarr;</a></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PART 5: EVIDENCE BASE -->
+  <section class="section">
+    <div class="container" style="max-width:860px; margin:0 auto;">
+      <div class="section-header">
+        <h2>Evidence Base</h2>
+        <div class="gold-line"></div>
+        <p>The references and frameworks that inform DBPRF's six research themes. Updated monthly as new evidence emerges.</p>
+      </div>
+
+      <div class="accordion-group">
+
+        <!-- THEME 1 -->
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">
+            <span>Theme 1: Non-Sewered Sanitation and Decentralised Treatment</span>
+            <span class="accordion__arrow"></span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__body">
+              <span class="accordion__updated">Last updated: August 2026</span>
+
+              <h3 class="accordion__subheading">International Frameworks</h3>
+              <p class="accordion__citation">World Health Organization. (2018). Guidelines on Sanitation and Health. Geneva: WHO. <a href="https://www.who.int/publications/i/item/9789241514705" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789241514705</a></p>
+              <p class="accordion__citation">World Health Organization. (2022). Sanitation Safety Planning: Manual for Step-by-Step Risk Management for Safely Managed Sanitation Systems (2nd ed.). Geneva: WHO. <a href="https://www.who.int/publications/i/item/9789240042582" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240042582</a></p>
+              <p class="accordion__citation">World Health Organization. (2024). Sanitation Inspections: User Guide and Inspection Packages. Geneva: WHO. <a href="https://www.who.int/publications/i/item/9789240096929" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240096929</a></p>
+              <p class="accordion__citation">World Bank. (n.d.). Citywide Inclusive Sanitation Initiative. <a href="https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation" target="_blank" rel="noopener noreferrer">https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation</a></p>
+              <p class="accordion__citation">International Organization for Standardization. (2025). ISO 30500:2025&mdash;Non-Sewered Sanitation Systems: Prefabricated Integrated Treatment Units. Geneva: ISO. <a href="https://www.iso.org/standard/30500.html" target="_blank" rel="noopener noreferrer">https://www.iso.org/standard/30500.html</a></p>
+              <p class="accordion__citation">World Health Organization &amp; UNICEF. (2022). WASH FIT: A Practical Guide for Improving Quality of Care through Water, Sanitation and Hygiene in Health Care Facilities (2nd ed.). Geneva: WHO. <a href="https://www.who.int/publications/i/item/9789240045385" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240045385</a></p>
+              <p class="accordion__citation">Global Sanitation Center of Excellence, IIT Palakkad, &amp; International Water Association. (2026). Second International Conference on Non-Sewered Sanitation Systems&mdash;ICNSS 2026. <a href="https://icnss.in/" target="_blank" rel="noopener noreferrer">https://icnss.in/</a></p>
+
+              <h3 class="accordion__subheading">Government of India</h3>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2021). Swachh Bharat Mission&ndash;Urban 2.0 Operational Guidelines. New Delhi: MoHUA. <a href="https://sbmurban.org/" target="_blank" rel="noopener noreferrer">https://sbmurban.org/</a></p>
+              <p class="accordion__citation">Central Public Health and Environmental Engineering Organisation. (2018). Advisory on Public and Community Toilets. New Delhi: CPHEEO. <a href="https://cpheeo.gov.in/" target="_blank" rel="noopener noreferrer">https://cpheeo.gov.in/</a></p>
+              <p class="accordion__citation">Central Public Health and Environmental Engineering Organisation. (2020). Advisory on On-Site and Off-Site Sewage Management Practices. New Delhi: CPHEEO. <a href="https://cpheeo.gov.in/" target="_blank" rel="noopener noreferrer">https://cpheeo.gov.in/</a></p>
+              <p class="accordion__citation">Ministry of Urban Development. (2017). National Policy on Faecal Sludge and Septage Management. New Delhi: MoUD. <a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">https://mohua.gov.in/</a></p>
+              <p class="accordion__citation">NITI Aayog &amp; National Faecal Sludge and Septage Management Alliance. (2021). Faecal Sludge and Septage Management in Urban Areas: Service and Business Models. New Delhi: NITI Aayog. <a href="https://www.niti.gov.in/" target="_blank" rel="noopener noreferrer">https://www.niti.gov.in/</a></p>
+              <p class="accordion__citation">Department of Drinking Water and Sanitation. (2020). Operational Guidance on Selection and Construction of Twin-Pit Toilets. New Delhi: DDWS. <a href="https://jalshakti-ddws.gov.in/" target="_blank" rel="noopener noreferrer">https://jalshakti-ddws.gov.in/</a></p>
+
+              <h3 class="accordion__subheading">Peer-Reviewed Research</h3>
+              <p class="accordion__citation">Devaraj, R., Raman, R. K., Wankhade, K., Narayan, D., Ramaswamy, N., &amp; Malladi, T. (2021). Planning fecal sludge management systems: Challenges observed in a small town in Southern India. <em>Journal of Environmental Management</em>, 281, 111811. <a href="https://doi.org/10.1016/j.jenvman.2020.111811" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jenvman.2020.111811</a></p>
+              <p class="accordion__citation">Manga, M., Kolsky, P., Rosenboom, J. W., Ramalingam, S., Sriramajayam, L., Bartram, J., &amp; Stewart, J. (2022). Public health performance of sanitation technologies in Tamil Nadu, India. <em>International Journal of Hygiene and Environmental Health</em>, 243, 113987. <a href="https://doi.org/10.1016/j.ijheh.2022.113987" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ijheh.2022.113987</a></p>
+              <p class="accordion__citation">Hussain, F., Clasen, T., Akter, S., &amp; Bawel, V. (2017). Advantages and limitations for users of double-pit pour-flush latrines: A qualitative study in rural Bangladesh. <em>BMC Public Health</em>, 17, 515. <a href="https://doi.org/10.1186/s12889-017-4421-z" target="_blank" rel="noopener noreferrer">https://doi.org/10.1186/s12889-017-4421-z</a></p>
+              <p class="accordion__citation" style="margin-bottom:0;">Jothinathan, H., &amp; Singh, A. P. (2025). Decentralized faecal sludge management in rural India by integrating drying beds for dewatering and coagulation for leachate treatment. <em>Journal of Water Process Engineering</em>. <a href="https://doi.org/10.1016/j.jwpe.2025.106123" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jwpe.2025.106123</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THEME 2 -->
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">
+            <span>Theme 2: Circular Sanitation, Water Reuse and Resource Recovery</span>
+            <span class="accordion__arrow"></span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__body">
+              <span class="accordion__updated">Last updated: August 2026</span>
+
+              <h3 class="accordion__subheading">Sulabh International</h3>
+              <p class="accordion__citation">Jha, P. K. (n.d.). Recycling and reuse of human excreta from public toilets through biogas generation to improve sanitation, community health and environment. Sulabh International Academy of Environmental Sanitation. <a href="https://www.sulabhinternational.org/public-toilet-linked-biogas-plant/" target="_blank" rel="noopener noreferrer">https://www.sulabhinternational.org/public-toilet-linked-biogas-plant/</a></p>
+
+              <h3 class="accordion__subheading">International Frameworks</h3>
+              <p class="accordion__citation">United Nations Environment Programme &amp; GRID-Arendal. (2023). Wastewater: Turning Problem to Solution&mdash;A Rapid Response Assessment. Nairobi: UNEP. <a href="https://www.unep.org/resources/report/wastewater-turning-problem-solution" target="_blank" rel="noopener noreferrer">https://www.unep.org/resources/report/wastewater-turning-problem-solution</a></p>
+              <p class="accordion__citation">World Bank. (n.d.). Citywide Inclusive Sanitation Initiative. <a href="https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation" target="_blank" rel="noopener noreferrer">https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation</a></p>
+              <p class="accordion__citation">World Health Organization. (n.d.). Guidelines for the Safe Use of Wastewater, Excreta and Greywater. Geneva: WHO. <a href="https://www.who.int/publications/i/item/9241546824" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9241546824</a></p>
+              <p class="accordion__citation">World Health Organization. (2022). Sanitation Safety Planning (2nd ed.). Geneva: WHO. <a href="https://www.who.int/publications/i/item/9789240042582" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240042582</a></p>
+              <p class="accordion__citation">International Labour Organization, WaterAid, World Health Organization, &amp; World Bank. (2019). Health, Safety and Dignity of Sanitation Workers: An Initial Assessment. Geneva: ILO. <a href="https://www.ilo.org/wcmsp5/groups/public/---ed_dialogue/---sector/documents/publication/wcms_732862.pdf" target="_blank" rel="noopener noreferrer">https://www.ilo.org/wcmsp5/groups/public/---ed_dialogue/---sector/documents/publication/wcms_732862.pdf</a></p>
+
+              <h3 class="accordion__subheading">Government of India</h3>
+              <p class="accordion__citation">NITI Aayog &amp; National Faecal Sludge and Septage Management Alliance. (2021). Faecal Sludge and Septage Management in Urban Areas. New Delhi: NITI Aayog. <a href="https://www.niti.gov.in/" target="_blank" rel="noopener noreferrer">https://www.niti.gov.in/</a></p>
+              <p class="accordion__citation">NITI Aayog. (2023). Reuse of Treated Wastewater in Urban/Peri-Urban Agriculture in India. New Delhi: NITI Aayog. <a href="https://www.niti.gov.in/" target="_blank" rel="noopener noreferrer">https://www.niti.gov.in/</a></p>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2025). Advisory on Promoting Offtake of Treated Sewage Sludge Using Solar Greenhouse Dryer. New Delhi: MoHUA. <a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">https://mohua.gov.in/</a></p>
+
+              <h3 class="accordion__subheading">Research and Implementation Studies</h3>
+              <p class="accordion__citation">Mehta, M., Mehta, D., &amp; Yadav, U. (2019). Citywide inclusive sanitation through scheduled desludging services: Emerging experience from India. <em>Frontiers in Environmental Science</em>. <a href="https://doi.org/10.3389/fenvs.2019.00188" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fenvs.2019.00188</a></p>
+              <p class="accordion__citation" style="margin-bottom:0;">Global Sanitation Center of Excellence, IIT Palakkad, &amp; International Water Association. (2026). ICNSS 2026. <a href="https://icnss.in/" target="_blank" rel="noopener noreferrer">https://icnss.in/</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THEME 3 -->
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">
+            <span>Theme 3: Public and Community Sanitation Systems</span>
+            <span class="accordion__arrow"></span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__body">
+              <span class="accordion__updated">Last updated: August 2026</span>
+
+              <h3 class="accordion__subheading">Core International Frameworks</h3>
+              <p class="accordion__citation">Cardone, R., Schrecongost, A., &amp; Gilsdorf, R. (2018). Shared and Public Toilets: Championing Delivery Models That Work. Washington, DC: World Bank. <a href="https://www.worldbank.org/en/topic/water/publication/shared-and-public-toilets-championing-delivery-models-that-work" target="_blank" rel="noopener noreferrer">https://www.worldbank.org/en/topic/water/publication/shared-and-public-toilets-championing-delivery-models-that-work</a></p>
+              <p class="accordion__citation">World Bank. (n.d.). Citywide Inclusive Sanitation Initiative. <a href="https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation" target="_blank" rel="noopener noreferrer">https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation</a></p>
+              <p class="accordion__citation">World Health Organization. (2018). Guidelines on Sanitation and Health. Geneva: WHO. <a href="https://www.who.int/publications/i/item/9789241514705" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789241514705</a></p>
+              <p class="accordion__citation">International Labour Organization, WaterAid, World Health Organization, &amp; World Bank. (2019). Health, Safety and Dignity of Sanitation Workers. Geneva: ILO. <a href="https://www.ilo.org/wcmsp5/groups/public/---ed_dialogue/---sector/documents/publication/wcms_732862.pdf" target="_blank" rel="noopener noreferrer">https://www.ilo.org/wcmsp5/groups/public/---ed_dialogue/---sector/documents/publication/wcms_732862.pdf</a></p>
+
+              <h3 class="accordion__subheading">Government of India</h3>
+              <p class="accordion__citation">Central Public Health and Environmental Engineering Organisation. (2018). Advisory on Public and Community Toilets. New Delhi: CPHEEO. <a href="https://cpheeo.gov.in/" target="_blank" rel="noopener noreferrer">https://cpheeo.gov.in/</a></p>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2021). Swachh Bharat Mission&ndash;Urban 2.0 Operational Guidelines. <a href="https://sbmurban.org/" target="_blank" rel="noopener noreferrer">https://sbmurban.org/</a></p>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2024). Clean Toilets Campaign 2024: Campaign Guidelines. New Delhi: MoHUA. <a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">https://mohua.gov.in/</a></p>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2025). Swachh Survekshan 2025&ndash;26 Toolkit. <a href="https://swachhsurvekshan.org/" target="_blank" rel="noopener noreferrer">https://swachhsurvekshan.org/</a></p>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2023). Gender Equality and Social Inclusion Guidelines for AMRUT 2.0. <a href="https://amrut.gov.in/" target="_blank" rel="noopener noreferrer">https://amrut.gov.in/</a></p>
+
+              <h3 class="accordion__subheading">Peer-Reviewed Research</h3>
+              <p class="accordion__citation">Sprouse, L., et al. (2024). Shared sanitation in informal settlements: A systematic review and meta-analysis of prevalence, preferences, and quality. <em>International Journal of Hygiene and Environmental Health</em>, 260, 114392. <a href="https://doi.org/10.1016/j.ijheh.2024.114392" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ijheh.2024.114392</a></p>
+              <p class="accordion__citation">Lebu, S., et al. (2024). Indicators for evaluating shared sanitation quality. <em>npj Clean Water</em>, 7. <a href="https://doi.org/10.1038/s41545-024-00300-5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41545-024-00300-5</a></p>
+              <p class="accordion__citation">O'Reilly, K., &amp; Budds, J. (2023). Sanitation citizenship: State expectations and community practices of shared toilet use and maintenance in urban India. <em>Environment and Urbanization</em>, 35(1). <a href="https://doi.org/10.1177/09562478221143936" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/09562478221143936</a></p>
+              <p class="accordion__citation">World Health Organization &amp; UNICEF. (2024). Progress on Drinking Water, Sanitation and Hygiene in Schools 2015&ndash;2023: Special Focus on Menstrual Health. <a href="https://www.who.int/publications/i/item/9789240096905" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240096905</a></p>
+              <p class="accordion__citation" style="margin-bottom:0;">World Health Organization &amp; UNICEF. (2025). Essential Services for Quality Care: WASH, Waste and Electricity in Healthcare Facilities. <a href="https://www.who.int/publications/i/item/9789240103450" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240103450</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THEME 4 -->
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">
+            <span>Theme 4: Gender, Menstrual Health and Social Inclusion</span>
+            <span class="accordion__arrow"></span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__body">
+              <span class="accordion__updated">Last updated: August 2026</span>
+
+              <h3 class="accordion__subheading">Sulabh International</h3>
+              <p class="accordion__citation">Sulabh International Social Service Organisation. (2024, January 23). Menstruation&mdash;taboos, stigma, constraints still persist, reveals study. <a href="https://www.sulabhinternational.org/menstruation-taboos-stigma-constraints-still-persist-reveals-study/" target="_blank" rel="noopener noreferrer">https://www.sulabhinternational.org/menstruation-taboos-stigma-constraints-still-persist-reveals-study/</a></p>
+              <p class="accordion__citation">Sulabh International Social Service Organisation. (2024, May 28). Sulabh International inaugurates the Menstrual Hygiene Management (MHM) Knowledge Hub. <a href="https://www.sulabhinternational.org/news/" target="_blank" rel="noopener noreferrer">https://www.sulabhinternational.org/news/</a></p>
+              <p class="accordion__citation">Sulabh International Social Service Organisation. (2025, January 27). Sulabh International inaugurates menstrual hygiene facility at Gokhul Phuleswari Degree College. <a href="https://www.sulabhinternational.org/sulabh-international-inaugurates-menstrual-hygiene-facility-at-gokhul-phuleswari-degree-college/" target="_blank" rel="noopener noreferrer">https://www.sulabhinternational.org/sulabh-international-inaugurates-menstrual-hygiene-facility-at-gokhul-phuleswari-degree-college/</a></p>
+
+              <h3 class="accordion__subheading">WHO and UNICEF</h3>
+              <p class="accordion__citation">World Health Organization. (2026, June 18). Menstrual health [Fact sheet]. <a href="https://www.who.int/news-room/fact-sheets/detail/menstrual-health" target="_blank" rel="noopener noreferrer">https://www.who.int/news-room/fact-sheets/detail/menstrual-health</a></p>
+              <p class="accordion__citation">World Health Organization. (2022, June 22). WHO statement on menstrual health and rights. <a href="https://www.who.int/news/item/22-06-2022-who-statement-on-menstrual-health-and-rights" target="_blank" rel="noopener noreferrer">https://www.who.int/news/item/22-06-2022-who-statement-on-menstrual-health-and-rights</a></p>
+              <p class="accordion__citation">World Health Organization &amp; UNICEF. (2025). Progress on Household Drinking Water, Sanitation and Hygiene 2000&ndash;2024: Special Focus on Inequalities. ISBN 978-92-4-011514-9. <a href="https://washdata.org/reports/jmp-2025-wash-households" target="_blank" rel="noopener noreferrer">https://washdata.org/reports/jmp-2025-wash-households</a></p>
+              <p class="accordion__citation">World Health Organization &amp; UNICEF. (2024). Progress on Drinking Water, Sanitation and Hygiene in Schools 2015&ndash;2023: Special Focus on Menstrual Health. <a href="https://www.who.int/publications/i/item/9789240096905" target="_blank" rel="noopener noreferrer">https://www.who.int/publications/i/item/9789240096905</a></p>
+
+              <h3 class="accordion__subheading">Government of India</h3>
+              <p class="accordion__citation">Ministry of Health and Family Welfare. (2024). Menstrual Hygiene Policy for School-Going Girls. New Delhi: NHM. <a href="https://nhm.gov.in/" target="_blank" rel="noopener noreferrer">https://nhm.gov.in/</a></p>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2023). Gender Equality and Social Inclusion Guidelines for AMRUT 2.0. <a href="https://amrut.gov.in/" target="_blank" rel="noopener noreferrer">https://amrut.gov.in/</a></p>
+
+              <h3 class="accordion__subheading">Indian Legal Sources</h3>
+              <p class="accordion__citation">Supreme Court of India. (2026, January 30). Dr Jaya Thakur v. Government of India and Others, Writ Petition (Civil) No. 1000 of 2022, 2026 INSC 97. <a href="https://main.sci.gov.in/" target="_blank" rel="noopener noreferrer">https://main.sci.gov.in/</a></p>
+
+              <h3 class="accordion__subheading">Peer-Reviewed Research</h3>
+              <p class="accordion__citation">Head, A., et al. (2024). Systematic review of the effectiveness of menstrual health interventions in low- and middle-income countries in the East Asia and Pacific region. <em>The Lancet Regional Health&mdash;Southeast Asia</em>, 20, 100295. <a href="https://doi.org/10.1016/j.lansea.2023.100295" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.lansea.2023.100295</a></p>
+              <p class="accordion__citation">Nelson, K. A., et al. (2025). Effects and costs of a multi-component menstrual health intervention&mdash;MENISCUS. <em>The Lancet Global Health</em>, 13(5), e888&ndash;e899. <a href="https://doi.org/10.1016/S2214-109X(25)00007-5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S2214-109X(25)00007-5</a></p>
+              <p class="accordion__citation">Starr, M., et al. (2025). Epidemiology of menstrual-related absenteeism in 44 low-income and middle-income countries. <em>The Lancet Global Health</em>, 13(2), e285&ndash;e297. <a href="https://doi.org/10.1016/S2214-109X(24)00468-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/S2214-109X(24)00468-6</a></p>
+              <p class="accordion__citation">Hennegan, J., et al. (2021). Menstrual health: A definition for policy, practice, and research. <em>Sexual and Reproductive Health Matters</em>, 29(1), 1911618. <a href="https://doi.org/10.1080/26410397.2021.1911618" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/26410397.2021.1911618</a></p>
+              <p class="accordion__citation" style="margin-bottom:0;">van Eijk, A. M., et al. (2016). Menstrual hygiene management among adolescent girls in India: A systematic review and meta-analysis. <em>BMJ Open</em>, 6, e010290. <a href="https://doi.org/10.1136/bmjopen-2015-010290" target="_blank" rel="noopener noreferrer">https://doi.org/10.1136/bmjopen-2015-010290</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THEME 5 -->
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">
+            <span>Theme 5: Operations, Affordability and Human Experience</span>
+            <span class="accordion__arrow"></span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__body">
+              <span class="accordion__updated">Last updated: August 2026</span>
+
+              <h3 class="accordion__subheading">International Frameworks</h3>
+              <p class="accordion__citation">World Bank. (n.d.). Citywide Inclusive Sanitation Initiative. <a href="https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation" target="_blank" rel="noopener noreferrer">https://www.worldbank.org/en/topic/sanitation/brief/citywide-inclusive-sanitation</a></p>
+              <p class="accordion__citation">International Labour Organization, WaterAid, World Health Organization, &amp; World Bank. (2019). Health, Safety and Dignity of Sanitation Workers: An Initial Assessment. <a href="https://www.ilo.org/wcmsp5/groups/public/---ed_dialogue/---sector/documents/publication/wcms_732862.pdf" target="_blank" rel="noopener noreferrer">https://www.ilo.org/wcmsp5/groups/public/---ed_dialogue/---sector/documents/publication/wcms_732862.pdf</a></p>
+              <p class="accordion__citation">Global Sanitation Center of Excellence, IIT Palakkad, &amp; International Water Association. (2026). ICNSS 2026. <a href="https://icnss.in/" target="_blank" rel="noopener noreferrer">https://icnss.in/</a></p>
+
+              <h3 class="accordion__subheading">Research</h3>
+              <p class="accordion__citation">Sprouse, L., et al. (2024). Shared sanitation in informal settlements: A systematic review and meta-analysis. <em>International Journal of Hygiene and Environmental Health</em>, 260, 114392. <a href="https://doi.org/10.1016/j.ijheh.2024.114392" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.ijheh.2024.114392</a></p>
+
+              <h3 class="accordion__subheading">Government of India</h3>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2024). Clean Toilets Campaign 2024: Campaign Guidelines. <a href="https://mohua.gov.in/" target="_blank" rel="noopener noreferrer">https://mohua.gov.in/</a></p>
+              <p class="accordion__citation">Ministry of Housing and Urban Affairs. (2025). Swachh Survekshan 2025&ndash;26 Toolkit. <a href="https://swachhsurvekshan.org/" target="_blank" rel="noopener noreferrer">https://swachhsurvekshan.org/</a></p>
+              <p class="accordion__citation" style="margin-bottom:0;">Ministry of Housing and Urban Affairs. (2021). Swachh Bharat Mission&ndash;Urban 2.0 Operational Guidelines. <a href="https://sbmurban.org/" target="_blank" rel="noopener noreferrer">https://sbmurban.org/</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THEME 6 -->
+        <div class="accordion__item">
+          <button class="accordion__header" type="button" aria-expanded="false">
+            <span>Theme 6: Policy, Standards and Market Transformation</span>
+            <span class="accordion__arrow"></span>
+          </button>
+          <div class="accordion__panel">
+            <div class="accordion__body">
+              <span class="accordion__updated">Last updated: August 2026</span>
+
+              <h3 class="accordion__subheading">Government of India</h3>
+              <p class="accordion__citation">NITI Aayog. (2021). Reforms and Action Points to Strengthen the Science, Technology and Innovation Ecosystem in India. New Delhi: NITI Aayog. <a href="https://www.niti.gov.in/" target="_blank" rel="noopener noreferrer">https://www.niti.gov.in/</a></p>
+              <p class="accordion__citation">NITI Aayog. (2023). Reuse of Treated Wastewater in Urban/Peri-Urban Agriculture in India. <a href="https://www.niti.gov.in/" target="_blank" rel="noopener noreferrer">https://www.niti.gov.in/</a></p>
+              <p class="accordion__citation">NITI Aayog. (2025). Annual Report 2024&ndash;25. New Delhi: NITI Aayog. <a href="https://www.niti.gov.in/" target="_blank" rel="noopener noreferrer">https://www.niti.gov.in/</a></p>
+              <p class="accordion__citation" style="margin-bottom:0;">Ministry of Housing and Urban Affairs. (2021). AMRUT 2.0 Operational Guidelines. <a href="https://amrut.gov.in/" target="_blank" rel="noopener noreferrer">https://amrut.gov.in/</a></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <p style="text-align:center; font-size:0.9rem; color:var(--text-light); margin-top:2.5rem;">To suggest a resource for inclusion, contact <a href="mailto:info@dbprf.in" style="color:var(--gold-dark);">info@dbprf.in</a></p>
+      <p style="text-align:center; font-size:0.85rem; font-style:italic; color:var(--text-light); margin-top:0.5rem;">Last updated: August 2026</p>
+
     </div>
   </section>
 
@@ -326,8 +530,7 @@
               <li><a href="../index.html">Home</a></li>
               <li><a href="about.html">About DBPRF</a></li>
               <li><a href="research.html">Research</a></li>
-              <li><a href="publications.html">Publications</a></li>
-              <li><a href="resources.html">Resources</a></li>
+        <li><a href="publications.html">Publications</a></li>
               <li><a href="people.html">People</a></li>
               <li><a href="contact.html">Contact</a></li>
             </ul>
@@ -365,5 +568,23 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>
+    document.querySelectorAll('.accordion__item').forEach(function (item) {
+      var header = item.querySelector('.accordion__header');
+      var panel = item.querySelector('.accordion__panel');
+      header.addEventListener('click', function () {
+        var isOpen = item.classList.contains('is-open');
+        if (isOpen) {
+          panel.style.maxHeight = null;
+          item.classList.remove('is-open');
+          header.setAttribute('aria-expanded', 'false');
+        } else {
+          item.classList.add('is-open');
+          header.setAttribute('aria-expanded', 'true');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
 </body>
 </html>
