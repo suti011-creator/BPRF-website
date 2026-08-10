@@ -84,6 +84,36 @@
         grid-template-columns: 1fr;
       }
     }
+    .profile-card--director {
+      padding: 3rem;
+      border: 1px solid var(--gold);
+      border-top: 5px solid var(--gold);
+      box-shadow: var(--shadow-lg);
+      background: var(--cream);
+    }
+    .profile-card--director:hover {
+      transform: none;
+    }
+    .profile-card--director .profile-card__avatar {
+      width: 120px;
+      height: 120px;
+      font-size: 2.1rem;
+      border-width: 4px;
+    }
+    .profile-card--director .profile-card__name {
+      font-size: 1.6rem;
+    }
+    .profile-card--director .profile-card__title {
+      font-size: 0.88rem;
+    }
+    .profile-card--director .profile-card__bio {
+      font-size: 0.95rem;
+    }
+    @media (max-width: 768px) {
+      .profile-card--director {
+        padding: 1.75rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -133,6 +163,30 @@
     </div>
   </div>
 
+  <!-- DIRECTOR -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Director</h2>
+        <div class="gold-line"></div>
+      </div>
+
+      <div class="profile-card profile-card--director">
+        <div class="profile-card__head">
+          <div class="profile-card__avatar">KD</div>
+          <div>
+            <div class="profile-card__name">Kumar Dilip</div>
+            <div class="profile-card__title">Director and Patron, DBPRF | President, Sulabh International Social Service Organisation</div>
+          </div>
+        </div>
+        <div class="profile-card__divider"></div>
+        <p class="profile-card__bio">Kumar Dilip is the President of Sulabh International Social Service Organisation &mdash; one of India's largest and most pioneering organisations working in sanitation, public health and social development. Founded by Padma Vibhushan Dr. Bindeshwar Pathak, Sulabh has spent over five decades transforming lives through innovation in sanitation, social justice and human dignity.</p>
+        <p class="profile-card__bio">As President, Kumar Dilip provides strategic leadership across Sulabh's programmes in sanitation, public health, skill development, food security and community empowerment. He has championed an integrated development approach linking WASH, nutrition, gender equality and environmental sustainability. Under his leadership, Sulabh hosted the World Toilet Summit in New Delhi in 2025, bringing together global leaders and policymakers on the future of sanitation. He has expanded Sulabh's international partnerships across Nepal, Sri Lanka, South Africa, Kenya, Ethiopia and Ghana, and actively engages with the World Bank and the Gates Foundation on scalable sanitation solutions.</p>
+        <p class="profile-card__bio">Through his leadership, Kumar Dilip continues to advance Sulabh's founding vision &mdash; a cleaner, healthier and more equitable world where dignity and development are accessible to all.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- RESEARCH TEAM -->
   <section class="section">
     <div class="container">
@@ -149,7 +203,7 @@
             <div class="profile-card__avatar">SS</div>
             <div>
               <div class="profile-card__name">Dr. Sutirtha Sahariah</div>
-              <div class="profile-card__title">Deputy Director, DBPRF</div>
+              <div class="profile-card__title">Deputy Director, DBPRF | Senior VP and Head of Communications, Sulabh International | Research Fellow, University of Portsmouth, England</div>
             </div>
           </div>
           <div class="profile-card__divider"></div>
@@ -168,7 +222,7 @@
           </div>
           <div class="profile-card__divider"></div>
           <p class="profile-card__bio">Dr. Bobby Luthra Sinha is a Social Anthropologist and Political Scientist serving as Senior Research Fellow at DBPRF. An independent scholar, author, documentary filmmaker and digital archivist, her work focuses on vulnerable and marginalised communities &mdash; including tribal and forest-dwelling peoples &mdash; with emphasis on identity, migration, environmental justice, and spiritual, cultural and ecological rights. Her research spans diaspora and migration, gender studies, public health, MHM and WASH, social movements, food security and ethnographic methodologies across Asia, Africa and Latin America. She holds a PhD from the University of Basel, Switzerland (2017) and completed a postdoctoral fellowship at the University of KwaZulu-Natal, South Africa (2019). She is a Core Committee Member of the Scientific Commission on Migration at the International Union of Anthropological and Ethnological Sciences (IUAES).</p>
-          <a href="https://www.routledge.com/search?author=Bobby+Luthra+Sinha" target="_blank" rel="noopener noreferrer" class="theme-card__link">Know more &rarr;</a>
+          <a href="https://www.linkedin.com/in/bobby-luthra-sinha-60647b2b/" target="_blank" rel="noopener noreferrer" class="theme-card__link">Know more &rarr;</a>
         </div>
 
         <!-- Card 3: Prof. Tamsin Bradley -->
@@ -177,12 +231,26 @@
             <div class="profile-card__avatar">TB</div>
             <div>
               <div class="profile-card__name">Prof. Tamsin Bradley</div>
-              <div class="profile-card__title">Professor of International Development Studies, University of Portsmouth</div>
+              <div class="profile-card__title">Academic Partner, DBPRF | Professor of International Development Studies, University of Portsmouth</div>
             </div>
           </div>
           <div class="profile-card__divider"></div>
           <p class="profile-card__bio">Professor Tamsin Bradley is an applied social anthropologist and Co-Director of the Centre for the Advancement of Equality Gender and Inclusion Studies (AEGIS) at the University of Portsmouth. Her research focuses on ending violence against women and girls, harmful cultural practices, gender-based violence, women's rights, religion and gender, and social inclusion. She has published four monographs including <em>Global Perspectives on Violence against Girls</em> (2020, Routledge) and has received funding from the ESRC, AHRC and British Academy. She holds a PhD in Social Anthropology from SOAS, University of London.</p>
           <a href="https://www.port.ac.uk/about-us/structure-and-governance/our-people/our-staff/tamsin-bradley" target="_blank" rel="noopener noreferrer" class="theme-card__link">Know more &rarr;</a>
+        </div>
+
+        <!-- Card 4: Dr Devendra Prakash Saroj -->
+        <div class="profile-card">
+          <div class="profile-card__head">
+            <div class="profile-card__avatar">DS</div>
+            <div>
+              <div class="profile-card__name">Dr Devendra Prakash Saroj</div>
+              <div class="profile-card__title">Academic Partner, DBPRF | Associate Professor and Head of Centre for Environmental Health and Engineering, University of Surrey</div>
+            </div>
+          </div>
+          <div class="profile-card__divider"></div>
+          <p class="profile-card__bio">Dr Devendra Prakash Saroj is Associate Professor and Head of the Centre for Environmental Health and Engineering at the University of Surrey, United Kingdom. His research focuses on water and wastewater treatment, water-energy-environment nexus, resource recovery and environmental engineering. He holds a BTech in Civil Engineering from the Indian Institute of Technology Roorkee (2002), an MTech in Environmental Engineering from the Indian Institute of Technology Kanpur (2004) and a PhD in Environmental Engineering from the University of Trento, Italy (2007). He has published more than 83 research outputs. His expertise in non-sewered sanitation, decentralised wastewater treatment and resource recovery aligns directly with DBPRF's flagship research themes.</p>
+          <a href="https://www.surrey.ac.uk/people/devendra-saroj" target="_blank" rel="noopener noreferrer" class="theme-card__link">Know more &rarr;</a>
         </div>
 
       </div>
