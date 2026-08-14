@@ -180,6 +180,20 @@ p:last-child { margin-bottom: 0; }
 .about-quote p { font-size: 1.15rem; font-style: italic; color: rgba(255,255,255,0.9); margin-bottom: 1rem; line-height: 1.7; }
 .about-quote cite { color: var(--gold-light); font-size: 0.82rem; letter-spacing: 0.05em; }
 
+.founder-split { display: flex; min-height: 520px; background: var(--navy-dark); }
+.founder-split__image { width: 40%; position: relative; overflow: hidden; }
+.founder-split__image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.founder-split__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.5rem 1.25rem 1.25rem; text-align: center; color: var(--white); background: linear-gradient(to top, rgba(14,34,54,0.92) 0%, rgba(14,34,54,0.55) 65%, transparent 100%); }
+.founder-split__name { margin: 0 0 0.25rem; font-size: 15px; font-weight: 600; color: var(--white); }
+.founder-split__role { margin: 0 0 0.35rem; font-size: 12px; color: var(--gold-light); }
+.founder-split__honours { margin: 0; font-size: 11px; color: var(--white); opacity: 0.8; }
+.founder-split__content { width: 60%; background: var(--navy-dark); padding: 4rem; display: flex; flex-direction: column; justify-content: center; }
+.founder-split__mark { font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 1; color: var(--gold); margin-bottom: 0.5rem; }
+.founder-split__quote { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; color: var(--white); font-size: 1.35rem; line-height: 1.9; }
+.founder-split__attribution { display: block; margin-top: 1.5rem; font-style: normal; font-size: 13px; color: var(--gold-light); }
+.founder-split__link { display: inline-block; margin-top: 2rem; font-size: 13px; font-weight: 600; color: var(--gold-light); }
+.founder-split__link:hover { color: var(--white); }
+
 /* PEOPLE */
 .people-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
 .person-card { text-align: center; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem 2rem; transition: var(--transition); }
@@ -189,10 +203,19 @@ p:last-child { margin-bottom: 0; }
 .person-card__role { color: var(--gold-dark); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem; }
 .person-card p { font-size: 0.87rem; color: var(--text-mid); }
 
+/* VISION & MISSION HIGHLIGHT BLOCKS */
+.highlight-block { background: var(--cream); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem 2.25rem; margin-bottom: 1.5rem; }
+.highlight-block:last-child { margin-bottom: 0; }
+.highlight-block--vision { border-left: 4px solid var(--gold); }
+.highlight-block--mission { border-left: 4px solid var(--navy); }
+.highlight-block h3 { margin-bottom: 0.75rem; }
+.highlight-block p { margin-bottom: 1rem; }
+.highlight-block p:last-child { margin-bottom: 0; }
+
 /* VALUES */
 .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
 .value-item { text-align: center; padding: 2rem 1.5rem; }
-.value-item__icon { width: 64px; height: 64px; background: rgba(42,157,143,0.12); border: 2px solid rgba(42,157,143,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1.25rem; }
+.value-item__icon { width: 64px; height: 64px; background: rgba(42,157,143,0.12); border: 2px solid rgba(42,157,143,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 700; color: var(--gold-dark); margin: 0 auto 1.25rem; }
 .value-item h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
 .value-item p { font-size: 0.88rem; }
 
@@ -323,6 +346,9 @@ p:last-child { margin-bottom: 0; }
   .topbar { display: none; }
   .pub-item__header { flex-direction: column; }
   .symbol-grid { grid-template-columns: 1fr; }
+  .founder-split { flex-direction: column; min-height: 0; }
+  .founder-split__image { width: 100%; height: 300px; }
+  .founder-split__content { width: 100%; padding: 2.5rem 1.5rem; }
 }
 @media (max-width: 480px) {
   .container { padding: 0 1.25rem; }
