@@ -114,6 +114,17 @@
         padding: 1.75rem;
       }
     }
+    .director-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      align-items: stretch;
+    }
+    @media (max-width: 768px) {
+      .director-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -170,18 +181,35 @@
         <div class="gold-line"></div>
       </div>
 
-      <div class="profile-card profile-card--director">
-        <div class="profile-card__head">
-          <div class="profile-card__avatar">KD</div>
-          <div>
-            <div class="profile-card__name">Kumar Dilip</div>
-            <div class="profile-card__title">Director and Patron, DBPRF | President, Sulabh International Social Service Organisation</div>
+      <div class="director-grid">
+
+        <div class="profile-card profile-card--director">
+          <div class="profile-card__head">
+            <div class="profile-card__avatar">KD</div>
+            <div>
+              <div class="profile-card__name">Kumar Dilip</div>
+              <div class="profile-card__title">Director and Patron, DBPRF | President, Sulabh International Social Service Organisation</div>
+            </div>
           </div>
+          <div class="profile-card__divider"></div>
+          <p class="profile-card__bio">Kumar Dilip is the President of Sulabh International Social Service Organisation &mdash; one of India's largest and most pioneering organisations working in sanitation, public health and social development. Founded by Padma Vibhushan Dr. Bindeshwar Pathak, Sulabh has spent over five decades transforming lives through innovation in sanitation, social justice and human dignity.</p>
+          <p class="profile-card__bio">As President, Kumar Dilip provides strategic leadership across Sulabh's programmes in sanitation, public health, skill development, food security and community empowerment. He has championed an integrated development approach linking WASH, nutrition, gender equality and environmental sustainability. Under his leadership, Sulabh hosted the World Toilet Summit in New Delhi in 2025, bringing together global leaders and policymakers on the future of sanitation. He has expanded Sulabh's international partnerships across Nepal, Sri Lanka, South Africa, Kenya, Ethiopia and Ghana, and actively engages with the World Bank and the Gates Foundation on scalable sanitation solutions.</p>
+          <p class="profile-card__bio">Through his leadership, Kumar Dilip continues to advance Sulabh's founding vision &mdash; a cleaner, healthier and more equitable world where dignity and development are accessible to all.</p>
         </div>
-        <div class="profile-card__divider"></div>
-        <p class="profile-card__bio">Kumar Dilip is the President of Sulabh International Social Service Organisation &mdash; one of India's largest and most pioneering organisations working in sanitation, public health and social development. Founded by Padma Vibhushan Dr. Bindeshwar Pathak, Sulabh has spent over five decades transforming lives through innovation in sanitation, social justice and human dignity.</p>
-        <p class="profile-card__bio">As President, Kumar Dilip provides strategic leadership across Sulabh's programmes in sanitation, public health, skill development, food security and community empowerment. He has championed an integrated development approach linking WASH, nutrition, gender equality and environmental sustainability. Under his leadership, Sulabh hosted the World Toilet Summit in New Delhi in 2025, bringing together global leaders and policymakers on the future of sanitation. He has expanded Sulabh's international partnerships across Nepal, Sri Lanka, South Africa, Kenya, Ethiopia and Ghana, and actively engages with the World Bank and the Gates Foundation on scalable sanitation solutions.</p>
-        <p class="profile-card__bio">Through his leadership, Kumar Dilip continues to advance Sulabh's founding vision &mdash; a cleaner, healthier and more equitable world where dignity and development are accessible to all.</p>
+
+        <div class="profile-card profile-card--director">
+          <div class="profile-card__head">
+            <div class="profile-card__avatar">NM</div>
+            <div>
+              <div class="profile-card__name">Dr. N. B. Mazumdar</div>
+              <div class="profile-card__title">Director, DBPRF | Honorary Chairman, International Academy of Environmental Sanitation and Public Health</div>
+            </div>
+          </div>
+          <div class="profile-card__divider"></div>
+          <p class="profile-card__bio">Dr. Nirod Baran Mazumdar is an international waste management expert with over three and a half decades of experience in waste management and on-site sanitation across the world. He currently serves as Honorary Chairman of the International Academy of Environmental Sanitation and Public Health, New Delhi, and previously served as Honorary Director General of Sulabh International Social Service Organisation (SISSO). He retired from HUDCO in 2005 as Head of the Waste Management Cell and Chief of Projects, and went on to serve as Chief Technical Officer of IL&amp;FS Environmental Infrastructure &amp; Services Ltd. (2005&ndash;2016), overseeing design, construction and operation of major composting, waste-to-energy, landfilling and construction &amp; demolition (C&amp;D) waste management projects across India. He played a central role in developing India's first C&amp;D waste management systems and in shaping IS 383 and the C&amp;D Waste Rules, 2016. He has worked as a consultant to the World Health Organization, the Asian Development Bank, the Institute of Global Environmental Sustainability (Japan), Rotary International, GIZ and ICLEI, across countries including Nepal, Bangladesh, Sri Lanka, Thailand, Indonesia, China, Argentina, Bolivia and Paraguay. He has chaired and served on several Government of India expert committees, including as Chairman of the committee that produced the Manual on Municipal Solid Waste Management (2016) and the report standardizing RDF (Refuse Derived Fuel, 2018), and is a member of the International Solid Waste Association (ISWA).</p>
+          <a href="https://www.linkedin.com/in/nbmazum/" target="_blank" rel="noopener noreferrer" class="theme-card__link">Know more &rarr;</a>
+        </div>
+
       </div>
     </div>
   </section>
